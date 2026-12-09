@@ -163,6 +163,33 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "concertx.db"
         return concert
     }
 
+    fun buyTicket(userId: Int, concertId: Int, quantity: Int): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val values = ContentValues()
+            values.put("UserID", userId)
+            values.put("ConcertID", concertId)
+            values.put("Quantity", quantity)
+            val result = db.insert("Transactions", null, values)
+            if (result == -1L) {
+                return false
+            }
+
+            db.execSQL(
+                "UPDATE Concerts SET Stock = Stock - ? WHERE ConcertID = ?",
+                arrayOf<Any>(quantity, concertId)
+            )
+
+            db.setTransactionSuccessful()
+            return true
+        } catch (e: Exception) {
+            return false
+        } finally {
+            db.endTransaction()
+        }
+    }
+
     private fun cursorToConcert(cursor: Cursor): Concert {
         return Concert(
             cursor.getInt(0),
