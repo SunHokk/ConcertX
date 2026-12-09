@@ -32,6 +32,8 @@
         <activity android:name=".RegisterActivity" android:exported="false" />
         <activity android:name=".OtpActivity" android:exported="false" />
         <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".ConcertDetailActivity" android:exported="false" />
+        <activity android:name=".SearchActivity" android:exported="false" />
 
     </application>
 

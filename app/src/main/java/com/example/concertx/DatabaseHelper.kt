@@ -2,10 +2,14 @@ package com.example.concertx
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
 class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "concertx.db", null, 1) {
+
+    private val concertColumns =
+        "ConcertID, Title, Artist, Venue, City, Latitude, Longitude, Date, Price, Image, Description, Stock"
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -104,5 +108,75 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "concertx.db"
         }
         cursor.close()
         return user
+    }
+
+    fun insertConcertIfNotExist(concert: Concert) {
+        val db = writableDatabase
+        val cursor = db.rawQuery(
+            "SELECT ConcertID FROM Concerts WHERE ConcertID = ?",
+            arrayOf(concert.id.toString())
+        )
+        val exist = cursor.count > 0
+        cursor.close()
+        if (exist) {
+            return
+        }
+
+        val values = ContentValues()
+        values.put("ConcertID", concert.id)
+        values.put("Title", concert.title)
+        values.put("Artist", concert.artist)
+        values.put("Venue", concert.venue)
+        values.put("City", concert.city)
+        values.put("Latitude", concert.latitude)
+        values.put("Longitude", concert.longitude)
+        values.put("Date", concert.date)
+        values.put("Price", concert.price)
+        values.put("Image", concert.image)
+        values.put("Description", concert.description)
+        values.put("Stock", concert.stock)
+        db.insert("Concerts", null, values)
+    }
+
+    fun getAllConcerts(): List<Concert> {
+        val list = ArrayList<Concert>()
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT $concertColumns FROM Concerts ORDER BY ConcertID", null)
+        while (cursor.moveToNext()) {
+            list.add(cursorToConcert(cursor))
+        }
+        cursor.close()
+        return list
+    }
+
+    fun getConcertById(concertId: Int): Concert? {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT $concertColumns FROM Concerts WHERE ConcertID = ?",
+            arrayOf(concertId.toString())
+        )
+        var concert: Concert? = null
+        if (cursor.moveToFirst()) {
+            concert = cursorToConcert(cursor)
+        }
+        cursor.close()
+        return concert
+    }
+
+    private fun cursorToConcert(cursor: Cursor): Concert {
+        return Concert(
+            cursor.getInt(0),
+            cursor.getString(1),
+            cursor.getString(2),
+            cursor.getString(3),
+            cursor.getString(4),
+            cursor.getDouble(5),
+            cursor.getDouble(6),
+            cursor.getString(7),
+            cursor.getInt(8),
+            cursor.getString(9),
+            cursor.getString(10),
+            cursor.getInt(11)
+        )
     }
 }
