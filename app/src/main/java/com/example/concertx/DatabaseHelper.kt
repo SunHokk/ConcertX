@@ -212,6 +212,47 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "concertx.db"
         }
     }
 
+    fun getTransactionsByUser(userId: Int): List<TransactionItem> {
+        val list = ArrayList<TransactionItem>()
+        val cursor = readableDatabase.rawQuery(
+            "SELECT t.TransactionID, t.ConcertID, c.Title, c.Venue, c.Date, c.Image, t.Quantity " +
+                    "FROM Transactions t JOIN Concerts c ON t.ConcertID = c.ConcertID " +
+                    "WHERE t.UserID = ? ORDER BY t.TransactionID DESC",
+            arrayOf(userId.toString())
+        )
+        while (cursor.moveToNext()) {
+            list.add(
+                TransactionItem(
+                    cursor.getInt(0),
+                    cursor.getInt(1),
+                    cursor.getString(2),
+                    cursor.getString(3),
+                    cursor.getString(4),
+                    cursor.getString(5),
+                    cursor.getInt(6)
+                )
+            )
+        }
+        cursor.close()
+        return list
+    }
+
+    fun updateTransactionQuantity(transactionId: Int, quantity: Int): Boolean {
+        val values = ContentValues()
+        values.put("Quantity", quantity)
+        val rows = writableDatabase.update(
+            "Transactions", values, "TransactionID = ?", arrayOf(transactionId.toString())
+        )
+        return rows > 0
+    }
+
+    fun deleteTransaction(transactionId: Int): Boolean {
+        val rows = writableDatabase.delete(
+            "Transactions", "TransactionID = ?", arrayOf(transactionId.toString())
+        )
+        return rows > 0
+    }
+
     private fun cursorToConcert(cursor: Cursor): Concert {
         return Concert(
             cursor.getInt(0),
