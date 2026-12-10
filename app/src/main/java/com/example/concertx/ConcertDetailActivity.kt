@@ -8,6 +8,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -57,6 +61,7 @@ class ConcertDetailActivity : AppCompatActivity() {
         btnBuy = findViewById(R.id.btnBuy)
 
         showConcert(concert)
+        showMap(concert)
 
         btnBuy.isEnabled = false
         etQuantity.doAfterTextChanged {
@@ -84,6 +89,21 @@ class ConcertDetailActivity : AppCompatActivity() {
             ivPoster.setImageResource(resId)
         } else {
             ivPoster.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
+    }
+
+    private fun showMap(concert: Concert) {
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
+
+        mapFragment.getMapAsync { googleMap ->
+            val position = LatLng(concert.latitude, concert.longitude)
+
+            val marker = googleMap.addMarker(
+                MarkerOptions().position(position).title(concert.venue)
+            )
+            marker?.showInfoWindow()
+
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(position, 15f))
         }
     }
 
