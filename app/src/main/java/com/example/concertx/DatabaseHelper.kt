@@ -163,6 +163,28 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "concertx.db"
         return concert
     }
 
+    fun searchConcerts(keyword: String): List<Concert> {
+        val list = ArrayList<Concert>()
+
+        val safe = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        val pattern = "%$safe%"
+
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT $concertColumns FROM Concerts " +
+                    "WHERE Title LIKE ? ESCAPE '\\' " +
+                    "OR Artist LIKE ? ESCAPE '\\' " +
+                    "OR City LIKE ? ESCAPE '\\' " +
+                    "ORDER BY ConcertID",
+            arrayOf(pattern, pattern, pattern)
+        )
+        while (cursor.moveToNext()) {
+            list.add(cursorToConcert(cursor))
+        }
+        cursor.close()
+        return list
+    }
+
     fun buyTicket(userId: Int, concertId: Int, quantity: Int): Boolean {
         val db = writableDatabase
         db.beginTransaction()
