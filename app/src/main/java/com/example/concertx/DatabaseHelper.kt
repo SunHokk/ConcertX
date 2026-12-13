@@ -237,20 +237,84 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "concertx.db"
         return list
     }
 
-    fun updateTransactionQuantity(transactionId: Int, quantity: Int): Boolean {
-        val values = ContentValues()
-        values.put("Quantity", quantity)
-        val rows = writableDatabase.update(
-            "Transactions", values, "TransactionID = ?", arrayOf(transactionId.toString())
-        )
-        return rows > 0
+    fun updateTransactionQuantity(transactionId: Int, quantity: Int): Int {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val cursor = db.rawQuery(
+                "SELECT ConcertID, Quantity FROM Transactions WHERE TransactionID = ?",
+                arrayOf(transactionId.toString())
+            )
+            if (!cursor.moveToFirst()) {
+                cursor.close()
+                return 0
+            }
+            val concertId = cursor.getInt(0)
+            val oldQuantity = cursor.getInt(1)
+            cursor.close()
+
+            var stock = 0
+            val stockCursor = db.rawQuery(
+                "SELECT Stock FROM Concerts WHERE ConcertID = ?",
+                arrayOf(concertId.toString())
+            )
+            if (stockCursor.moveToFirst()) {
+                stock = stockCursor.getInt(0)
+            }
+            stockCursor.close()
+
+            val difference = quantity - oldQuantity
+            if (difference > stock) {
+                return -1
+            }
+
+            db.execSQL(
+                "UPDATE Transactions SET Quantity = ? WHERE TransactionID = ?",
+                arrayOf<Any>(quantity, transactionId)
+            )
+            db.execSQL(
+                "UPDATE Concerts SET Stock = Stock - ? WHERE ConcertID = ?",
+                arrayOf<Any>(difference, concertId)
+            )
+
+            db.setTransactionSuccessful()
+            return 1
+        } catch (e: Exception) {
+            return 0
+        } finally {
+            db.endTransaction()
+        }
     }
 
     fun deleteTransaction(transactionId: Int): Boolean {
-        val rows = writableDatabase.delete(
-            "Transactions", "TransactionID = ?", arrayOf(transactionId.toString())
-        )
-        return rows > 0
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val cursor = db.rawQuery(
+                "SELECT ConcertID, Quantity FROM Transactions WHERE TransactionID = ?",
+                arrayOf(transactionId.toString())
+            )
+            if (!cursor.moveToFirst()) {
+                cursor.close()
+                return false
+            }
+            val concertId = cursor.getInt(0)
+            val quantity = cursor.getInt(1)
+            cursor.close()
+
+            db.delete("Transactions", "TransactionID = ?", arrayOf(transactionId.toString()))
+            db.execSQL(
+                "UPDATE Concerts SET Stock = Stock + ? WHERE ConcertID = ?",
+                arrayOf<Any>(quantity, concertId)
+            )
+
+            db.setTransactionSuccessful()
+            return true
+        } catch (e: Exception) {
+            return false
+        } finally {
+            db.endTransaction()
+        }
     }
 
     private fun cursorToConcert(cursor: Cursor): Concert {

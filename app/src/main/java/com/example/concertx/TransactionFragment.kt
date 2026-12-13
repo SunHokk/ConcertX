@@ -51,9 +51,12 @@ class TransactionFragment : Fragment(R.layout.fragment_transaction) {
     }
 
     private fun updateTransaction(item: TransactionItem, quantity: Int) {
-        if (db.updateTransactionQuantity(item.id, quantity)) {
+        val result = db.updateTransactionQuantity(item.id, quantity)
+        if (result == 1) {
             Toast.makeText(requireContext(), "Jumlah tiket berhasil diubah", Toast.LENGTH_SHORT).show()
             loadTransactions()
+        } else if (result == -1) {
+            Toast.makeText(requireContext(), "Jumlah melebihi stok yang tersedia", Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(requireContext(), "Gagal mengubah transaksi", Toast.LENGTH_SHORT).show()
         }
