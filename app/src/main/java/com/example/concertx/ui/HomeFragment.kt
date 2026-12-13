@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -14,6 +14,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
+import com.example.concertx.R
+import com.example.concertx.data.Concert
+import com.example.concertx.data.DatabaseHelper
 
 class HomeFragment : Fragment() {
 
@@ -104,7 +107,8 @@ class HomeFragment : Fragment() {
                         db.insertConcertIfNotExist(concert)
                     }
                 } catch (e: Exception) {
-                    Toast.makeText(requireContext(), "Data konser tidak valid", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Data konser tidak valid", Toast.LENGTH_SHORT)
+                        .show()
                 }
 
                 loadConcertsFromDb()

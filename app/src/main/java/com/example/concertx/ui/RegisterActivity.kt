@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,6 +8,8 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.concertx.R
+import com.example.concertx.data.DatabaseHelper
 
 class RegisterActivity : AppCompatActivity() {
 

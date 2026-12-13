@@ -1,9 +1,11 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.example.concertx.R
+import com.example.concertx.util.SessionManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class HomeActivity : AppCompatActivity() {

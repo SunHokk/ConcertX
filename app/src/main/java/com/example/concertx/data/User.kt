@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.data
 
 data class User(
     val id: Int,

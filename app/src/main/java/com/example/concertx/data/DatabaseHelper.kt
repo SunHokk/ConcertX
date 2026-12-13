@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.data
 
 import android.content.ContentValues
 import android.content.Context

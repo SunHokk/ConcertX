@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.Manifest
 import android.content.Intent
@@ -11,6 +11,11 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.example.concertx.R
+import com.example.concertx.data.DatabaseHelper
+import com.example.concertx.data.User
+import com.example.concertx.util.OtpManager
+import com.example.concertx.util.SessionManager
 
 class LoginActivity : AppCompatActivity() {
 

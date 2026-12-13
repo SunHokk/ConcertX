@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.concertx.R
+import com.example.concertx.data.DatabaseHelper
 
 class SearchActivity : AppCompatActivity() {
 

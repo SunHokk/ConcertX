@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,6 +7,9 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.example.concertx.R
+import com.example.concertx.data.DatabaseHelper
+import com.example.concertx.util.SessionManager
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
 

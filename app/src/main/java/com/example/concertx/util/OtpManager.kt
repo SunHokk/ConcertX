@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.util
 
 import android.content.Context
 import android.os.Build

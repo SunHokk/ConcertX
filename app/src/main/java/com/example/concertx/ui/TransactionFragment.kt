@@ -1,4 +1,4 @@
-package com.example.concertx
+package com.example.concertx.ui
 
 import android.os.Bundle
 import android.view.View
@@ -8,6 +8,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.concertx.R
+import com.example.concertx.data.DatabaseHelper
+import com.example.concertx.data.TransactionItem
+import com.example.concertx.util.SessionManager
 
 class TransactionFragment : Fragment(R.layout.fragment_transaction) {
 
